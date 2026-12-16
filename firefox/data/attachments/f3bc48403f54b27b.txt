@@ -1,0 +1,4 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:207 Starting negative test: field 'email' with value 'userexample.com' (expected: alert)
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:238 Waiting for browser error alert
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:242 Captured alert text: 'Email not valid: must be a well-formed email address'
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:249 Negative test passed

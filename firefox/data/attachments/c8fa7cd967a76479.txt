@@ -1,0 +1,4 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:69 Starting test: creating a contact with digits and special characters in description
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:78 Fill out form and submit contact
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:82 Verify successful redirect to contacts list
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:87 Test passed

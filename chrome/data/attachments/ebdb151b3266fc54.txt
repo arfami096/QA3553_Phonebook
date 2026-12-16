@@ -1,0 +1,1 @@
+Failed to delete contact 8d1d5a7f-70a3-461d-8ab8-e89f07dd2167: 400 {"timestamp":"2026-12-16T20:08:05","status":400,"error":"Bad Request","message":"Contact with id: 8d1d5a7f-70a3-461d-8ab8-e89f07dd2167 not found in your contacts!","path":"/v1/contacts/8d1d5a7f-70a3-461d-8ab8-e89f07dd2167"}

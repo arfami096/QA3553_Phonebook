@@ -1,0 +1,5 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:255 Starting test: verifying duplicate email is blocked
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:260 Creating base contact with email: samanthachen@example.net
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:265 Attempting to create a second contact with the same email
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:275 Verify system blocked the duplicate
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:280 Duplicate email test passed

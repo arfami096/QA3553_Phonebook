@@ -1,0 +1,2 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:207 Starting negative test: field 'email' with value '' (expected: stay_on_page)
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:228 Verify form is blocked and remained on /add

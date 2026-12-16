@@ -1,0 +1,4 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:47 Starting test: creating a contact with an empty description
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:52 Fill out form with empty description and submit
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:56 Verify successful redirect to contacts list
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:61 Test passed
