@@ -14,7 +14,7 @@ from utils.data_generator import DataGenerator
 
 def pytest_addoption(parser):
     parser.addoption(
-        "--headless", action="store_true", default=False, help="Run browser in headless mode"
+        "--headless", action="store_true", default=True, help="Run browser in headless mode"
     )
     # Browser selection option (default: chrome)
     parser.addoption(

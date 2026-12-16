@@ -10,6 +10,16 @@ from utils.logger import get_logger
 logger = get_logger(__name__)
 
 
+def _is_rejected_on_form(driver, timeout: float = 2.0) -> bool:
+  if "/add" in driver.current_url:
+    return True
+  try:
+    WebDriverWait(driver, timeout).until(EC.alert_is_present())
+    return True
+  except Exception:
+    return False
+
+
 @allure.epic("Phonebook Application")
 @allure.feature("Contact Management")
 class TestAddContact:
@@ -273,9 +283,9 @@ class TestAddContact:
 
     with allure.step("Verify system rejects duplicate email"):
       logger.info("Verify system blocked the duplicate")
-      assert (
-          "/add" in authenticated_driver.current_url
-          or EC.alert_is_present()(authenticated_driver)
+      assert _is_rejected_on_form(authenticated_driver), (
+          "Error: application allowed creating a second contact with an already"
+          " existing email!"
       )
       logger.info("Duplicate email test passed")
 
@@ -308,10 +318,7 @@ class TestAddContact:
 
     with allure.step("Verify system rejects duplicate phone number"):
       logger.info("Verify system rejected duplicate phone creation")
-      assert (
-          "/add" in authenticated_driver.current_url
-          or EC.alert_is_present()(authenticated_driver)
-      ), (
+      assert _is_rejected_on_form(authenticated_driver), (
           "Error: application allowed creating a second contact with an already"
           " existing phone number!"
       )
