@@ -15,7 +15,7 @@ class TestLogin:
             login_page.login(VALID_EMAIL, VALID_PASSWORD)
 
         with allure.step("Verify 'Sign Out' button is visible"):
-            assert login_page.is_logged(), "Кнопка 'Sign Out' не найдена — авторизация не удалась"
+            assert login_page.is_logged(), "'Sign Out' button not found — login failed"
 
     @allure.story("Login Validation")
     @allure.title("Attempt to login with empty fields")
@@ -30,7 +30,7 @@ class TestLogin:
                 pass
 
         with allure.step("Verify user is not logged in"):
-            assert not login_page.is_logged(), "Ошибка: система пустила пользователя с пустыми полями!"
+            assert not login_page.is_logged(), "Error: system logged in user with empty fields!"
 
     @allure.story("Login Validation")
     @allure.title("Attempt to login with empty email field")
@@ -46,7 +46,7 @@ class TestLogin:
                 pass
 
         with allure.step("Verify user is not logged in"):
-            assert not login_page.is_logged(), "Ошибка: система пустила пользователя с пустым email!"
+            assert not login_page.is_logged(), "Error: system logged in user with empty email!"
 
     @allure.story("Login Validation")
     @allure.title("Attempt to login with empty password field")
@@ -62,7 +62,7 @@ class TestLogin:
                 pass
 
         with allure.step("Verify user is not logged in"):
-            assert not login_page.is_logged(), "Ошибка: система пустила пользователя с пустым паролем!"
+            assert not login_page.is_logged(), "Error: system logged in user with empty password!"
 
     @allure.story("Login Validation")
     @allure.title("Attempt to login with invalid email format")
@@ -78,7 +78,7 @@ class TestLogin:
                 pass
 
         with allure.step("Verify user is not logged in"):
-            assert not login_page.is_logged(), "Ошибка: система пустила пользователя с неверным форматом email!"
+            assert not login_page.is_logged(), "Error: system logged in user with invalid email format!"
 
     @allure.story("Negative Authentication")
     @allure.title("Attempt to login with incorrect password")
@@ -90,7 +90,7 @@ class TestLogin:
         with allure.step("Verify error message and that user is not logged in"):
             error_text = login_page.get_error_message()
             assert "wrong email or password" in error_text.lower()
-            assert not login_page.is_logged(), "Ошибка: пользователь вошел в систему с неверным паролем!"
+            assert not login_page.is_logged(), "Error: user logged in with wrong password!"
 
     @allure.story("Negative Authentication")
     @allure.title("Attempt to login with unregistered user credentials")
@@ -105,4 +105,4 @@ class TestLogin:
         with allure.step("Verify error message and that user is not logged in"):
             error_text = login_page.get_error_message()
             assert "wrong email or password" in error_text.lower()
-            assert not login_page.is_logged(), "Ошибка: незарегистрированный пользователь смог войти!"
+            assert not login_page.is_logged(), "Error: unregistered user was able to log in!"

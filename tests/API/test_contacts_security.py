@@ -14,7 +14,7 @@ class TestManagerContactsSecurity:
     add_endpoint = f"{base_url}/v1/contacts"
     clear_endpoint = f"{base_url}/v1/contacts/clear"
 
-    # Шаг 1. Предварительно создаем контакт, чтобы в базе точно было что удалять
+    # Step 1. Create a contact beforehand so there is a record to delete
     new_contact = {
         "name": "TestUser",
         "lastName": "Automation",
@@ -28,18 +28,18 @@ class TestManagerContactsSecurity:
       add_response = requests.post(
           add_endpoint, json=new_contact, headers=valid_manager_headers
       )
-      # Проверяем, что контакт успешно создался (обычно 200 или 201)
+      # Verify contact was created successfully (typically 200 or 201)
       assert add_response.status_code in [
           200,
           201,
-      ], f"Не удалось создать контакт перед тестом: {add_response.text}"
+      ], f"Failed to create contact before test: {add_response.text}"
 
     with allure.step("Manager sends DELETE request to clear all contacts"):
       response = requests.delete(clear_endpoint, headers=valid_manager_headers)
 
     with allure.step("Verify contacts are successfully cleared"):
       assert response.status_code == 200, (
-          f"Позитивный сценарий упал. Ожидался 200, пришел:"
+          f"Positive scenario failed. Expected 200, got:"
           f" {response.status_code}"
       )
 
@@ -60,11 +60,11 @@ class TestManagerContactsSecurity:
     with allure.step(
         "Verify system blocks action and reports authorization error"
     ):
-      # Фиксируем баг по ТЗ F16: ожидаем ошибку авторизации, но сервер может вернуть 404
+      # Known F16 issue: expect authorization error, though server may return 404
       assert "Wrong authorization token!" in response.text or response.status_code in [
           401,
           400,
       ], (
-          f"БАГ ПО F16: Сервер вернул код {response.status_code} и текст '{response.text}'"
-          f" вместо ошибки авторизации 'Wrong authorization token!'."
+          f"F16 BUG: Server returned status {response.status_code} and body '{response.text}'"
+          f" instead of authorization error 'Wrong authorization token!'."
       )

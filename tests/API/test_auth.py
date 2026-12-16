@@ -7,26 +7,26 @@ from utils.api_data import build_user
 pytestmark = pytest.mark.api
 
 
-# ---------------------------- РЕГИСТРАЦИЯ ----------------------------
+# ---------------------------- REGISTRATION ----------------------------
 def test_registration_success(api):
     user = build_user()
 
     response = api.register(user)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"
     token = response.json()["token"]
-    assert isinstance(token, str) and token, "token должен быть непустой строкой"
-    assert token.count(".") == 2, "Ожидаем JWT: три части, разделённые точками"
+    assert isinstance(token, str) and token, "token must be a non-empty string"
+    assert token.count(".") == 2, "Expected JWT: three dot-separated segments"
 
 
 def test_registration_duplicate_user(api):
     user = build_user()
     first = api.register(user)
-    assert first.status_code == 200, f"получили {first.status_code}: {first.text}"
+    assert first.status_code == 200, f"got {first.status_code}: {first.text}"
 
     second = api.register(user)
 
-    assert second.status_code == 409, f"получили {second.status_code}: {second.text}"
+    assert second.status_code == 409, f"got {second.status_code}: {second.text}"
 
 
 @pytest.mark.parametrize(
@@ -35,7 +35,7 @@ def test_registration_duplicate_user(api):
         ("username", "not-an-email"),
         ("username", ""),
         ("password", ""),
-        ("password", "123"),  # правила пароля в Swagger не описаны: если вернётся 200, это повод уточнить требования
+        ("password", "123"),  # password rules are not specified in Swagger: if 200 is returned, clarify requirements
     ],
     ids=["email without @", "empty email", "empty password", "short password"],
 )
@@ -46,7 +46,7 @@ def test_registration_invalid_data(api, field, bad_value):
 
     response = api.register_raw(payload)
 
-    assert response.status_code == 400, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 400, f"got {response.status_code}: {response.text}"
 
 
 @pytest.mark.parametrize("missing_field", ["username", "password"])
@@ -57,14 +57,14 @@ def test_registration_missing_field(api, missing_field):
 
     response = api.register_raw(payload)
 
-    assert response.status_code == 400, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 400, f"got {response.status_code}: {response.text}"
 
 
-# ------------------------------- ЛОГИН -------------------------------
+# ------------------------------- LOGIN -------------------------------
 def test_login_success(api, api_session_user):
     response = api.login(api_session_user.user)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"
     token = response.json()["token"]
     assert isinstance(token, str) and token.count(".") == 2
 
@@ -74,19 +74,19 @@ def test_login_wrong_password(api, api_session_user):
 
     response = api.login(wrong)
 
-    assert response.status_code == 401, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 401, f"got {response.status_code}: {response.text}"
 
 
 def test_login_unknown_user(api):
-    response = api.login(build_user())  # такого пользователя никто не регистрировал
+    response = api.login(build_user())  # this user was never registered
 
-    assert response.status_code == 401, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 401, f"got {response.status_code}: {response.text}"
 
 
 def test_login_token_gives_access_to_contacts(api, api_session_user):
-    """Токен из логина реально работает на защищённом эндпоинте."""
+    """Login token works on a protected endpoint."""
     token = api.login(api_session_user.user).json()["token"]
 
     response = api.get_contacts(token)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"

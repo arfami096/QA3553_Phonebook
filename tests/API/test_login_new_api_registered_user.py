@@ -9,12 +9,12 @@ def test_login_new_api_registered_user(driver, registered_user_via_api):
   login_page = LoginPage(driver)
 
 
-  time.sleep(1.5)  # даем время базе данных зафиксировать пользователя
+  time.sleep(1.5)  # give database time to persist registered user
   login_page.login(
       registered_user_via_api.email, registered_user_via_api.password
   )
-  # Если не залогинился — делаем скриншот для отладки
+  # Capture screenshot for debugging if login failed
   if not login_page.is_logged():
       login_page.take_screenshot("empty_white_page_bug")
 
-  assert login_page.is_logged(), "Пользователь не смог залогиниться!"
+  assert login_page.is_logged(), "User failed to log in!"

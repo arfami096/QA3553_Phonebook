@@ -9,27 +9,27 @@ class BasePage:
     def __init__(self, driver):
         self.driver = driver
         self.base_url = "https://telranedu.web.app/"
-        # Безопасно инициализируем wait (если в config нет DEFAULT_TIMEOUT, поставим 10 по умолчанию)
+        # Safely initialize wait (default to 10s if DEFAULT_TIMEOUT is not in config)
         timeout = getattr(config, "DEFAULT_TIMEOUT", 10)
         self.wait = WebDriverWait(driver, timeout)
 
     def open_main(self):
-        """Открываем главную страницу приложения"""
+        """Open the application home page"""
         self.driver.get(self.base_url)
 
     def login(self, email, password):
-        # клик по кнопке логина, ввод данных...
+        # click login button, enter credentials...
         pass
 
     def find_elements(self, locator):
         return self.wait.until(EC.presence_of_all_elements_located(locator))
 
     def take_screenshot(self, file_name: str):
-        """Создает папку screenshots/ и сохраняет скриншот по имени файла."""
+        """Create screenshots/ directory and save screenshot under given filename."""
         os.makedirs("screenshots", exist_ok=True)
         path = f"screenshots/{file_name}.png"
         self.driver.save_screenshot(path)
-        print(f"\n[INFO] Скриншот сохранен: {path}")
+        print(f"\n[INFO] Screenshot saved: {path}")
 
 
     def find(self, locator):

@@ -8,40 +8,40 @@ from utils.api_data import build_contact, random_phone
 
 pytestmark = pytest.mark.api
 
-# Известное расхождение со Swagger: без токена API отвечает 403, а не 401.
-# strict=True: когда баг починят и тест неожиданно пройдёт (XPASS), прогон упадёт и напомнит убрать xfail.
+# Known discrepancy with Swagger: API returns 403 without token instead of 401.
+# strict=True: once the bug is fixed and test unexpectedly passes (XPASS), fail the run as a reminder to remove xfail.
 BUG_NO_TOKEN_403 = pytest.mark.xfail(
-    reason="BUG: запрос без токена возвращает 403, по Swagger должно быть 401", strict=True
+    reason="BUG: request without token returns 403, Swagger specifies 401", strict=True
 )
 BAD_TOKENS = [
     pytest.param(None, id="no token", marks=BUG_NO_TOKEN_403),
     pytest.param("incorrect_token_999", id="invalid token"),
 ]
 
-# Известное расхождение со Swagger: идентичный контакт создаётся повторно, а должен быть 409.
+# Known discrepancy with Swagger: duplicate contact is created again instead of returning 409.
 BUG_DUPLICATE_CONTACT = pytest.mark.xfail(
-    reason="BUG: идентичный контакт создаётся повторно (200), по Swagger должно быть 409 Duplicate contact fields",
+    reason="BUG: duplicate contact created (200), Swagger specifies 409 Duplicate contact fields",
     strict=True,
 )
 
-# Известное расхождение со Swagger: несуществующий контакт даёт 400, а не 404.
+# Known discrepancy with Swagger: non-existent contact returns 400 instead of 404.
 BUG_NOT_FOUND_400 = pytest.mark.xfail(
-    reason="BUG: несуществующий id возвращает 400, по Swagger должно быть 404", strict=True
+    reason="BUG: non-existent id returns 400, Swagger specifies 404", strict=True
 )
 
 
-# ------------------------------ СОЗДАНИЕ ------------------------------
+# ------------------------------ CREATE ------------------------------
 def test_add_contact_success(api, token, contacts_to_cleanup):
     contact = build_contact()
     contacts_to_cleanup.append(contact.email)
 
     response = api.add_contact(contact, token)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"  # по Swagger это 200, а не 201
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"  # Swagger specifies 200, not 201
     assert "message" in response.json()
-    # POST не возвращает id, поэтому «контакт реально сохранился» проверяем через список
+    # POST does not return id, so verify persistence via contact list
     saved = api.find_contact(contact.email, token)
-    assert saved is not None, "Контакт не появился в списке после создания"
+    assert saved is not None, "Contact did not appear in list after creation"
     assert_contact_matches(saved, contact)
 
 
@@ -49,19 +49,19 @@ def test_add_contact_success(api, token, contacts_to_cleanup):
 def test_add_contact_unauthorized(api, bad_token):
     response = api.add_contact(build_contact(), bad_token)
 
-    assert response.status_code == 401, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 401, f"got {response.status_code}: {response.text}"
 
 
 @pytest.mark.parametrize("missing_field", ["name", "lastName", "address"])
 def test_add_contact_missing_required_field(api, token, contacts_to_cleanup, missing_field):
     contact = build_contact()
-    contacts_to_cleanup.append(contact.email)  # если API ошибочно создаст контакт, мы за ним уберём
+    contacts_to_cleanup.append(contact.email)  # clean up if API erroneously creates contact
     payload = contact.to_payload()
     payload.pop(missing_field)
 
     response = api.add_contact_raw(payload, token)
 
-    assert response.status_code == 400, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 400, f"got {response.status_code}: {response.text}"
 
 
 @pytest.mark.parametrize(
@@ -75,7 +75,7 @@ def test_add_contact_invalid_phone(api, token, contacts_to_cleanup, bad_phone):
 
     response = api.add_contact(contact, token)
 
-    assert response.status_code == 400, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 400, f"got {response.status_code}: {response.text}"
 
 
 @pytest.mark.parametrize("length", [10, 15], ids=["min 10 digits", "max 15 digits"])
@@ -85,7 +85,7 @@ def test_add_contact_phone_boundaries(api, token, contacts_to_cleanup, length):
 
     response = api.add_contact(contact, token)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"
 
 
 @BUG_DUPLICATE_CONTACT
@@ -93,49 +93,49 @@ def test_add_duplicate_contact(api, token, contacts_to_cleanup):
     contact = build_contact()
     contacts_to_cleanup.append(contact.email)
     first = api.add_contact(contact, token)
-    assert first.status_code == 200, f"получили {first.status_code}: {first.text}"
+    assert first.status_code == 200, f"got {first.status_code}: {first.text}"
 
     second = api.add_contact(contact, token)
 
-    assert second.status_code == 409, f"получили {second.status_code}: {second.text}"
+    assert second.status_code == 409, f"got {second.status_code}: {second.text}"
 
 
-# ------------------------------- ЧТЕНИЕ -------------------------------
+# ------------------------------- READ -------------------------------
 def test_get_contacts_contains_created_contact(api, token, api_created_contact):
     response = api.get_contacts(token)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"
     contacts = response.json()["contacts"]
     assert isinstance(contacts, list)
     assert api_created_contact.id in [item["id"] for item in contacts]
 
 
 def test_get_contacts_response_structure(api, token, api_created_contact):
-    """Контракт: у созданного контакта в ответе есть все поля из Swagger."""
+    """Contract: created contact response includes all required Swagger fields."""
     saved = api.find_contact(api_created_contact.email, token)
 
     expected_keys = {"id", "name", "lastName", "email", "phone", "address", "description"}
-    assert expected_keys <= set(saved), f"Не хватает полей: {expected_keys - set(saved)}"
+    assert expected_keys <= set(saved), f"Missing fields: {expected_keys - set(saved)}"
 
 
 @pytest.mark.parametrize("bad_token", BAD_TOKENS)
 def test_get_contacts_unauthorized(api, bad_token):
     response = api.get_contacts(bad_token)
 
-    assert response.status_code == 401, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 401, f"got {response.status_code}: {response.text}"
 
 
-# ------------------------------ ИЗМЕНЕНИЕ ------------------------------
+# ------------------------------ UPDATE ------------------------------
 def test_update_contact_success(api, token, api_created_contact):
-    # PUT заменяет контакт целиком: шлём все поля, меняем только телефон
+    # PUT replaces full contact: send all fields, update only phone
     updated = replace(api_created_contact, phone=random_phone())
 
     response = api.update_contact(updated, token)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"
     saved = api.find_contact(updated.email, token)
     assert saved is not None
-    assert_contact_matches(saved, updated)  # телефон новый, остальные поля прежние
+    assert_contact_matches(saved, updated)  # phone updated, other fields unchanged
 
 
 @pytest.mark.parametrize("missing_field", ["name", "lastName", "address"])
@@ -145,7 +145,7 @@ def test_update_contact_missing_required_field(api, token, api_created_contact, 
 
     response = api.update_contact_raw(payload, token)
 
-    assert response.status_code == 400, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 400, f"got {response.status_code}: {response.text}"
 
 
 def test_update_contact_invalid_phone(api, token, api_created_contact):
@@ -153,7 +153,7 @@ def test_update_contact_invalid_phone(api, token, api_created_contact):
 
     response = api.update_contact(updated, token)
 
-    assert response.status_code == 400, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 400, f"got {response.status_code}: {response.text}"
 
 
 @BUG_NOT_FOUND_400
@@ -162,33 +162,33 @@ def test_update_contact_not_found(api, token, api_created_contact):
 
     response = api.update_contact(missing, token)
 
-    assert response.status_code == 404, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 404, f"got {response.status_code}: {response.text}"
 
 
 @pytest.mark.parametrize("bad_token", BAD_TOKENS)
 def test_update_contact_unauthorized(api, api_created_contact, bad_token):
     response = api.update_contact(api_created_contact, bad_token)
 
-    assert response.status_code == 401, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 401, f"got {response.status_code}: {response.text}"
 
 
-# ------------------------------- УДАЛЕНИЕ -------------------------------
+# ------------------------------- DELETE ------------------------------
 def test_delete_contact_success(api, token, api_created_contact):
     response = api.delete_contact(api_created_contact.id, token)
 
-    assert response.status_code == 200, f"получили {response.status_code}: {response.text}"
-    assert api.find_contact(api_created_contact.email, token) is None, "Контакт остался в списке после удаления"
+    assert response.status_code == 200, f"got {response.status_code}: {response.text}"
+    assert api.find_contact(api_created_contact.email, token) is None, "Contact still present in list after deletion"
 
 
 @BUG_NOT_FOUND_400
 def test_delete_contact_not_found(api, token):
     response = api.delete_contact(str(uuid.uuid4()), token)
 
-    assert response.status_code == 404, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 404, f"got {response.status_code}: {response.text}"
 
 
 @pytest.mark.parametrize("bad_token", BAD_TOKENS)
 def test_delete_contact_unauthorized(api, api_created_contact, bad_token):
     response = api.delete_contact(api_created_contact.id, bad_token)
 
-    assert response.status_code == 401, f"получили {response.status_code}: {response.text}"
+    assert response.status_code == 401, f"got {response.status_code}: {response.text}"

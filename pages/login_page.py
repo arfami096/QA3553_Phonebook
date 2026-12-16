@@ -19,7 +19,7 @@ class LoginPage(BasePage):
 
     def open_login_form(self):
         self.driver.get(self.BASE_URL)
-        # Кликаем напрямую. Если элемента нет — тест упадет честно с TimeoutException
+        # Click directly; if element is missing, test fails with TimeoutException
         self.click(self.LOGIN_NAV_LINK)
 
 
@@ -30,7 +30,7 @@ class LoginPage(BasePage):
         self.fill(self.PASSWORD_INPUT, password)
 
     def fill_login_form(self, email: str, password: str):
-        # Принудительный вывод с flush=True, чтобы pytest не прятал текст
+        # Print with flush=True so pytest does not buffer output
         print(
             f"\n[UI DEBUG] Email: {email} | Password: {password}", flush=True
         )
@@ -41,7 +41,7 @@ class LoginPage(BasePage):
         self.click(self.LOGIN_BTN)
 
     def login(self, email, password):
-        """Комплексный метод для входа в систему"""
+        """Helper method to log in a user"""
         self.open_login_form()
         self.fill_login_form(email, password)
         self.submit_login()
@@ -51,7 +51,7 @@ class LoginPage(BasePage):
 
     def is_logged(self) -> bool:
         try:
-            # Ждем появления кнопки Sign Out до 10 секунд принудительно
+            # Wait up to 10 seconds for Sign Out button to appear
             WebDriverWait(self.driver, 10).until(
                 EC.visibility_of_element_located(self.SIGN_OUT_BTN)
             )
@@ -61,20 +61,20 @@ class LoginPage(BasePage):
 
     def get_error_message(self, timeout=3) -> str:
         """
-        Универсальный метод: проверяет появление системного алерта,
-        а если его нет — ищет элемент с ошибкой в DOM-дереве страницы.
+        General helper: checks for a system alert,
+        or searches for an error element in the page DOM.
         """
-        # 1. Сначала проверяем, не появился ли системный alert
+        # 1. First check whether a system alert appeared
         try:
             alert = WebDriverWait(self.driver, 3).until(EC.alert_is_present())
             alert_text = alert.text
-            alert.accept()  # Сразу закрываем алерт, чтобы не блокировал страницу
+            alert.accept()  # Dismiss alert immediately so it does not block the page
 
             return alert_text
         except (TimeoutException, NoAlertPresentException):
             pass
 
-        # 2. Если алерта нет, ищем элемент ошибки в DOM по локатору self.ERROR_MESSAGE
+        # 2. If no alert is present, look for error element in DOM using self.ERROR_MESSAGE
         try:
             error_element = WebDriverWait(self.driver, timeout).until(
                 EC.visibility_of_element_located(self.ERROR_MESSAGE)
@@ -84,7 +84,7 @@ class LoginPage(BasePage):
         except TimeoutException:
             pass
 
-        # 3. На крайний случай проверяем, не записан ли текст ошибки прямо в атрибут value или innerHTML (если применимо)
+        # 3. Fallback: check whether error text is stored in value or innerHTML if applicable
         try:
             element = self.driver.find_element(*self.ERROR_MESSAGE)
             text = element.text or element.get_attribute("value") or element.get_attribute("innerText")
@@ -95,7 +95,7 @@ class LoginPage(BasePage):
             pass
 
         raise AssertionError(
-            "Ошибка не найдена: ни системный alert, ни DOM-элемент ошибки (self.ERROR_MESSAGE) не обнаружены!")
+            "No error found: neither system alert nor DOM error element (self.ERROR_MESSAGE) detected!")
 
     def get_alert_text(self) -> str:
         alert = self.wait.until(EC.alert_is_present())

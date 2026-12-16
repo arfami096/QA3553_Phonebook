@@ -28,14 +28,14 @@ class RegistrationPage(BasePage):
 
 
     def fill_registration_form(self, email, password):
-        # Заполнение email
+        # Fill email field
         email_el = WebDriverWait(self.driver, 5).until(
             EC.visibility_of_element_located(self.EMAIL_INPUT)
         )
         email_el.clear()
         email_el.send_keys(email)
 
-        # Заполнение пароля
+        # Fill password field
         pass_el = WebDriverWait(self.driver, 5).until(
             EC.visibility_of_element_located(self.PASSWORD_INPUT)
         )
@@ -49,7 +49,7 @@ class RegistrationPage(BasePage):
         btn.click()
 
     def get_alert_text_and_accept(self, timeout=5) -> str:
-        """Ждет alert, забирает его текст и сразу закрывает."""
+        """Wait for alert, capture its text, and dismiss it."""
         alert = WebDriverWait(self.driver, timeout).until(
             EC.alert_is_present()
         )
@@ -58,7 +58,7 @@ class RegistrationPage(BasePage):
         return text
 
     def handle_alert_if_present(self, timeout=2):
-        """Безопасно гасит alert с явным ожиданием, если он появился."""
+        """Safely dismiss alert with explicit wait if present."""
         try:
             alert = WebDriverWait(self.driver, timeout).until(
                 EC.alert_is_present()
@@ -68,7 +68,7 @@ class RegistrationPage(BasePage):
             pass
 
     def is_logged(self) -> bool:
-        # Гасим alert об успешном входе/регистрации, если он появился
+        # Dismiss success alert on login/registration if present
         self.handle_alert_if_present(timeout=2)
         try:
             WebDriverWait(self.driver, timeout=5).until(
@@ -79,7 +79,7 @@ class RegistrationPage(BasePage):
             return False
 
     def logout(self):
-        # Дополнительная страховка перед кликом выхода
+        # Extra guard before clicking logout
         self.handle_alert_if_present(timeout=1)
         btn = WebDriverWait(self.driver, 5).until(
             EC.element_to_be_clickable(self.SIGN_OUT_BTN)
@@ -90,7 +90,7 @@ class RegistrationPage(BasePage):
         )
 
     def register(self, email, password):
-        """Комплексный метод для регистрации нового пользователя"""
+        """Helper method to register a new user"""
         self.open_registration_form()
         self.fill_registration_form(email, password)
         self.submit_registration()

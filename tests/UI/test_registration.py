@@ -19,7 +19,7 @@ class TestRegistration:
             registration_page.register(new_email, "Password123!")
 
         with allure.step("Verify user is logged in (Sign Out button is visible)"):
-            assert registration_page.is_logged(), "Ошибка: регистрация не удалась (кнопка Sign Out не найдена)!"
+            assert registration_page.is_logged(), "Error: registration failed (Sign Out button not found)!"
 
     @allure.story("Registration Validation")
     @allure.title("Attempt to register with empty fields: {description}")
@@ -27,9 +27,9 @@ class TestRegistration:
     @pytest.mark.parametrize(
         "email, password, description",
         [
-            ("", "", "Оба поля пустые"),
-            ("", VALID_PASSWORD, "Пустой email"),
-            (f"user_{int(time.time())}@gmail.com", "", "Пустой пароль"),
+            ("", "", "Both fields empty"),
+            ("", VALID_PASSWORD, "Empty email"),
+            (f"user_{int(time.time())}@gmail.com", "", "Empty password"),
         ],
     )
     def test_registration_empty_fields(self, registration_page, email, password, description):
@@ -41,7 +41,7 @@ class TestRegistration:
                 pass
 
         with allure.step("Verify user is not registered / logged in"):
-            assert not registration_page.is_logged(), f"Ошибка: система зарегистрировала пользователя при условии: {description}!"
+            assert not registration_page.is_logged(), f"Error: system registered user under condition: {description}!"
 
     @allure.story("Email Validation")
     @allure.title("Negative email validation: {description}")
@@ -49,11 +49,11 @@ class TestRegistration:
     @pytest.mark.parametrize(
         "email, description",
         [
-            ("testgmail.com", "T3: Нет символа @"),
-            ("test@@gmail.com", "T3: Больше одного @"),
-            ("@gmail.com", "T4: Нет символов до @"),
-            ("test@", "T5: Нет символов после @"),
-            ("тест@gmail.com", "T6: Кириллица в email"),
+            ("testgmail.com", "T3: Missing @ symbol"),
+            ("test@@gmail.com", "T3: More than one @ symbol"),
+            ("@gmail.com", "T4: No characters before @"),
+            ("test@", "T5: No characters after @"),
+            ("тест@gmail.com", "T6: Cyrillic characters in email"),
         ],
     )
     def test_registration_email_requirements(self, registration_page, email, description):
@@ -65,7 +65,7 @@ class TestRegistration:
                 pass
 
         with allure.step("Verify system blocked registration with invalid email"):
-            assert not registration_page.is_logged(), f"Ошибка: система пропустила невалидный email ({description})"
+            assert not registration_page.is_logged(), f"Error: system accepted invalid email ({description})"
 
     @allure.story("Password Validation")
     @allure.title("Negative password validation: {description}")
@@ -73,13 +73,13 @@ class TestRegistration:
     @pytest.mark.parametrize(
         "password, description",
         [
-            ("Password123", "T9: Нет спецсимвола"),
-            ("Пароль123!", "T10: Кириллица в пароле"),
-            ("password123!", "T11: Нет заглавной буквы"),
-            ("PASSWORD123!", "T12: Нет строчной буквы"),
-            ("Password!", "T13: Нет цифры"),
-            ("Pass1!", "T14: Меньше 8 символов"),
-            ("P" * 16 + "1!", "T15: Больше 15 символов"),
+            ("Password123", "T9: Missing special character"),
+            ("Пароль123!", "T10: Cyrillic characters in password"),
+            ("password123!", "T11: Missing uppercase letter"),
+            ("PASSWORD123!", "T12: Missing lowercase letter"),
+            ("Password!", "T13: Missing digit"),
+            ("Pass1!", "T14: Fewer than 8 characters"),
+            ("P" * 16 + "1!", "T15: More than 15 characters"),
         ],
     )
     def test_registration_password_requirements(self, registration_page, password, description):
@@ -93,4 +93,4 @@ class TestRegistration:
                 pass
 
         with allure.step("Verify system blocked registration with invalid password"):
-            assert not registration_page.is_logged(), f"Ошибка: система пропустила невалидный пароль ({description})"
+            assert not registration_page.is_logged(), f"Error: system accepted invalid password ({description})"

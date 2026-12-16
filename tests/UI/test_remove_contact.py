@@ -12,7 +12,7 @@ class TestRemoveContact:
   def test_remove_contact(self, authenticated_driver, created_contact):
     contacts_page = ContactsPage(authenticated_driver)
 
-    # Используем контакт, который создала фикстура из conftest.py
+    # Use contact created by fixture from conftest.py
     contact = created_contact
 
     with allure.step(f"Find and remove the contact with phone: {contact.phone}"):
@@ -21,5 +21,5 @@ class TestRemoveContact:
 
     with allure.step("Verify the contact is successfully removed"):
       assert contacts_page.wait_until_contact_disappears(contact.phone), (
-          f"Ошибка: контакт с телефоном {contact.phone} не был удален из списка!"
+          f"Error: contact with phone {contact.phone} was not removed from the list!"
       )

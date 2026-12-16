@@ -10,22 +10,22 @@ CONTACTS_URL = "/v1/contacts"
 
 
 class ContactApi:
-    """Тонкая обёртка над requests.
+    """Thin wrapper over requests.
 
-    Каждый метод возвращает сырой Response: проверки (assert) делают тесты, а не клиент.
-    Методы *_raw принимают готовый словарь, их удобно использовать для негативных тестов,
-    где нужно отправить «сломанное» тело, которое модель собрать не даст.
+    Each method returns a raw Response: assertions belong in tests, not the client.
+    *_raw methods accept a plain dict and are useful for negative tests
+    where sending a malformed payload not allowed by the model is needed.
     """
 
     def __init__(self, base_url: str = API_URL):
         self.base_url = (base_url or "").rstrip("/")
-        # Быстрая проверка конфигурации: в API_URL должен быть только хост, без пути страницы
-        assert self.base_url.startswith("http"), f"API_URL не задан или некорректен: {base_url!r}"
+        # Quick config check: API_URL should contain only the host, without page path
+        assert self.base_url.startswith("http"), f"API_URL is missing or invalid: {base_url!r}"
         assert "swagger" not in self.base_url and "index.html" not in self.base_url, (
-            f"В API_URL лежит адрес страницы Swagger, а нужен только хост: {self.base_url}"
+            f"API_URL points to Swagger UI instead of host URL: {self.base_url}"
         )
 
-    # ---------- служебное ----------
+    # ---------- internal ----------
     @staticmethod
     def _auth_headers(token: str | None) -> dict:
         return {"Authorization": f"Bearer {token}"} if token else {}
@@ -39,12 +39,12 @@ class ContactApi:
             **kwargs,
         )
 
-    # ---------- пользователи ----------
+    # ---------- users ----------
     def register_raw(self, payload: dict):
         return self._request("POST", REGISTRATION_URL, json=payload)
 
     def register(self, user: User):
-        # В API поле называется username, а в нашей модели это email
+        # API uses 'username' for this field, while our model calls it 'email'
         return self.register_raw({"username": user.email, "password": user.password})
 
     def login_raw(self, payload: dict):
@@ -53,7 +53,7 @@ class ContactApi:
     def login(self, user: User):
         return self.login_raw({"username": user.email, "password": user.password})
 
-    # ---------- контакты ----------
+    # ---------- contacts ----------
     def get_contacts(self, token: str | None = None):
         return self._request("GET", CONTACTS_URL, token)
 
@@ -64,7 +64,7 @@ class ContactApi:
         return self.add_contact_raw(contact.to_payload(), token)
 
     def update_contact_raw(self, payload: dict, token: str | None = None):
-        # PUT /v1/contacts: id передаётся в ТЕЛЕ запроса, а не в пути
+        # PUT /v1/contacts: id is passed in the request BODY, not the path
         return self._request("PUT", CONTACTS_URL, token, json=payload)
 
     def update_contact(self, contact: Contact, token: str | None = None):
@@ -74,21 +74,21 @@ class ContactApi:
         return self._request("DELETE", f"{CONTACTS_URL}/{contact_id}", token)
 
     def clear_contacts(self, token: str | None = None):
-        """DELETE /v1/contacts/clear: удаляет ВСЕ контакты пользователя этого токена."""
+        """DELETE /v1/contacts/clear: deletes ALL contacts for the token owner."""
         return self._request("DELETE", f"{CONTACTS_URL}/clear", token)
 
-    # ---------- хелпер ----------
+    # ---------- helpers ----------
     def find_contacts(self, email: str, token: str) -> list[dict]:
-        """Возвращает ВСЕ контакты с таким email (API допускает дубликаты)."""
+        """Return ALL contacts matching email (API allows duplicates)."""
         response = self.get_contacts(token)
-        assert response.status_code == 200, f"GET /contacts вернул {response.status_code}: {response.text}"
+        assert response.status_code == 200, f"GET /contacts returned {response.status_code}: {response.text}"
         return [item for item in response.json()["contacts"] if item.get("email") == email]
 
     def find_contact(self, email: str, token: str) -> dict | None:
-        """Первый контакт с таким email или None.
+        """First contact matching email, or None.
 
-        Нужен потому, что POST /v1/contacts возвращает только message
-        ("Contact was added! ID: ..."), а не JSON с полем id. Надёжнее найти контакт в списке.
+        Needed because POST /v1/contacts returns only a message
+        ("Contact was added! ID: ..."), not a JSON object with id. Finding it in the list is more reliable.
         """
         found = self.find_contacts(email, token)
         return found[0] if found else None

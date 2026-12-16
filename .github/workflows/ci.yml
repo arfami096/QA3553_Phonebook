@@ -19,11 +19,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Сборка вашего Dockerfile
+      # Build Docker image
       - name: Build Docker Image
         run: docker build -t phonebook-tests .
 
-      # Запуск pytest внутри вашего Docker-контейнера
+      # Run pytest inside Docker container
       - name: Run Pytest in Docker for ${{ matrix.browser }}
         run: |
           docker run --rm \
@@ -33,7 +33,7 @@ jobs:
             phonebook-tests \
             pytest --browser ${{ matrix.browser }} --headless -v --alluredir=/app/allure-results-${{ matrix.browser }}
 
-      # Выгрузка результатов Allure с учётом падений (if: always)
+      # Upload Allure results even on failures (if: always)
       - name: Upload individual browser Allure results
         uses: actions/upload-artifact@v4
         if: always()
@@ -50,7 +50,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Скачиваем результаты Chrome
+      # Download Chrome Allure results
       - name: Download Chrome Allure results
         uses: actions/download-artifact@v4
         continue-on-error: true
@@ -58,7 +58,7 @@ jobs:
           name: allure-results-chrome
           path: allure-results-chrome
 
-      # Скачиваем результаты Firefox
+      # Download Firefox Allure results
       - name: Download Firefox Allure results
         uses: actions/download-artifact@v4
         continue-on-error: true
@@ -66,38 +66,38 @@ jobs:
           name: allure-results-firefox
           path: allure-results-firefox
 
-      # Гарантируем наличие директорий для генератора
+      # Ensure report input directories exist
       - name: Ensure allure results directories exist
         run: |
           mkdir -p allure-results-chrome
           mkdir -p allure-results-firefox
 
-      # Настраиваем Java (требуется для генератора Allure)
+      # Set up Java (required by Allure CLI)
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      # Настраиваем Node.js для установки Allure CLI через npm
+      # Set up Node.js to install Allure CLI via npm
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # Устанавливаем Allure CLI глобально через npm
+      # Install Allure CLI globally via npm
       - name: Install Allure CLI
         run: sudo npm install -g allure-commandline --save-dev
 
-      # Генерируем отчет для Chrome
+      # Generate Chrome Allure report
       - name: Generate Chrome Allure Report
         run: allure generate allure-results-chrome -o allure-report/chrome --clean
 
-      # Генерируем отчет для Firefox
+      # Generate Firefox Allure report
       - name: Generate Firefox Allure Report
         run: allure generate allure-results-firefox -o allure-report/firefox --clean
 
-      # Создаем стартовую страницу-навигатор (index.html) для выбора браузера
+      # Create index navigator page (index.html) to choose browser report
       - name: Create Index Navigator Page
         run: |
           cat << 'EOF' > allure-report/index.html
@@ -118,7 +118,7 @@ jobs:
           </head>
           <body>
               <h1>📊 Phonebook UI Test Reports</h1>
-              <p>Выберите браузер для просмотра результатов тестирования:</p>
+              <p>Select a browser to view test results:</p>
               <div class="container">
                   <a href="chrome/">🌐 Chrome Report</a>
                   <a href="firefox/" class="firefox">🦊 Firefox Report</a>

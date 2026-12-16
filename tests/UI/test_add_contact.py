@@ -18,47 +18,47 @@ class TestAddContact:
   @allure.title("Add contact with valid generated data")
   @allure.severity(allure.severity_level.BLOCKER)
   def test_add_contact_positive(self, authenticated_driver):
-    logger.info("Запуск теста: успешное создание контакта с валидными данными")
+    logger.info("Starting test: successful contact creation with valid data")
     add_page = AddPage(authenticated_driver)
     contact = DataGenerator.generate_contact()
     logger.info(
-        f"Сгенерирован тестовый контакт: {contact.name} {contact.last_name} |"
+        f"Generated test contact: {contact.name} {contact.last_name} |"
         f" {contact.phone}"
     )
 
     with allure.step("Fill and submit the new contact form"):
-      logger.info("Заполняем форму нового контакта и отправляем")
+      logger.info("Fill out the new contact form and submit")
       add_page.add_new_contact(contact)
 
     with allure.step("Verify user is redirected to the contacts list"):
       logger.info(
-          "Проверяем редирект пользователя на страницу списка контактов (/contacts)"
+          "Verify user is redirected to the contacts list page (/contacts)"
       )
       WebDriverWait(authenticated_driver, 5).until(
           EC.url_contains("/contacts")
       )
       assert "contacts" in authenticated_driver.current_url
-      logger.info("Тест успешно пройден: редирект подтвержден")
+      logger.info("Test passed: redirect confirmed")
 
   @allure.story("Optional Fields Handling")
   @allure.title("Add contact with empty description field")
   @allure.severity(allure.severity_level.NORMAL)
   def test_add_contact_with_empty_description(self, authenticated_driver):
-    logger.info("Запуск теста: создание контакта с пустым описанием")
+    logger.info("Starting test: creating a contact with an empty description")
     add_page = AddPage(authenticated_driver)
     contact = DataGenerator.generate_contact(description="")
 
     with allure.step("Create contact with empty description"):
-      logger.info("Заполняем форму с пустым описанием и отправляем")
+      logger.info("Fill out form with empty description and submit")
       add_page.add_new_contact(contact)
 
     with allure.step("Verify successful redirection to contacts list"):
-      logger.info("Проверяем успешный редирект на список контактов")
+      logger.info("Verify successful redirect to contacts list")
       WebDriverWait(authenticated_driver, 5).until(
           EC.url_contains("/contacts")
       )
       assert "contacts" in authenticated_driver.current_url
-      logger.info("Тест успешно пройден")
+      logger.info("Test passed")
 
   @allure.story("Optional Fields Handling")
   @allure.title("Add contact with numbers and symbols in description")
@@ -67,7 +67,7 @@ class TestAddContact:
       self, authenticated_driver
   ):
     logger.info(
-        "Запуск теста: создание контакта с цифрами и спецсимволами в описании"
+        "Starting test: creating a contact with digits and special characters in description"
     )
     add_page = AddPage(authenticated_driver)
     contact = DataGenerator.generate_contact(
@@ -75,38 +75,38 @@ class TestAddContact:
     )
 
     with allure.step("Create contact with complex symbols in description"):
-      logger.info("Заполняем форму и отправляем контакт")
+      logger.info("Fill out form and submit contact")
       add_page.add_new_contact(contact)
 
     with allure.step("Verify successful redirection to contacts list"):
-      logger.info("Проверяем успешный редирект на список контактов")
+      logger.info("Verify successful redirect to contacts list")
       WebDriverWait(authenticated_driver, 5).until(
           EC.url_contains("/contacts")
       )
       assert "contacts" in authenticated_driver.current_url
-      logger.info("Тест успешно пройден")
+      logger.info("Test passed")
 
   @allure.story("Form Validation")
   @allure.title("Attempt to submit completely empty contact form")
   @allure.severity(allure.severity_level.CRITICAL)
   def test_add_contact_all_fields_empty(self, authenticated_driver):
-    logger.info("Запуск негативного теста: отправка полностью пустой формы")
+    logger.info("Starting negative test: submitting a completely empty form")
     add_page = AddPage(authenticated_driver)
 
     with allure.step("Open contact form and submit without filling fields"):
-      logger.info("Открываем форму и пытаемся отправить без заполнения полей")
+      logger.info("Open form and attempt to submit without filling fields")
       add_page.open_contact_form()
       try:
         add_page.submit_contact()
       except Exception as e:
-        logger.info(f"Перехвачено ожидаемое исключение/действие при сабмите: {e}")
+        logger.info(f"Caught expected exception/action on submit: {e}")
 
     with allure.step("Verify that user remains on the add contact page"):
-      logger.info("Проверяем, что пользователь остался на странице /add")
+      logger.info("Verify user remains on /add page")
       assert "/add" in authenticated_driver.current_url, (
-          "Ошибка: полностью пустая форма позволила себя отправить!"
+          "Error: completely empty form was allowed to submit!"
       )
-      logger.info("Тест успешно пройден: форма заблокирована")
+      logger.info("Test passed: form submission blocked")
 
   @allure.story("Field Validation")
   @allure.title(
@@ -131,27 +131,27 @@ class TestAddContact:
       self, authenticated_driver, field_name, valid_value
   ):
     logger.info(
-        f"Запуск параметризованного теста: проверка валидного значения"
-        f" '{valid_value}' для поля '{field_name}'"
+        f"Starting parametrized test: validating valid value"
+        f" '{valid_value}' for field '{field_name}'"
     )
     add_page = AddPage(authenticated_driver)
     overrides = {field_name: valid_value}
     contact = DataGenerator.generate_contact(**overrides)
 
     with allure.step(f"Add contact with valid {field_name}: '{valid_value}'"):
-      logger.info(f"Добавляем контакт с {field_name} = {valid_value}")
+      logger.info(f"Adding contact with {field_name} = {valid_value}")
       add_page.add_new_contact(contact)
 
     with allure.step("Verify successful creation and redirect"):
-      logger.info("Проверяем успешное создание и редирект")
+      logger.info("Verify successful creation and redirect")
       WebDriverWait(authenticated_driver, 5).until(
           EC.url_contains("/contacts")
       )
       assert "contacts" in authenticated_driver.current_url, (
-          f"Ошибка: поле '{field_name}' отклонило валидное значение"
+          f"Error: field '{field_name}' rejected a valid value"
           f" '{valid_value}'!"
       )
-      logger.info("Валидация значения прошла успешно")
+      logger.info("Value validation passed")
 
   @allure.story("Field Validation")
   @allure.title(
@@ -177,7 +177,7 @@ class TestAddContact:
           pytest.param("email", "user@", "alert", AddPage.EMAIL_ALERT_TEXT),
           pytest.param(
               "email",
-              "пользователь@domain.com",
+              "user@domain.com",
               "alert",
               AddPage.EMAIL_ALERT_TEXT,
               marks=pytest.mark.xfail(
@@ -205,8 +205,8 @@ class TestAddContact:
   ):
     allure.dynamic.severity(allure.severity_level.CRITICAL)
     logger.info(
-        f"Запуск негативного теста: поле '{field_name}' со значением"
-        f" '{invalid_value}' (ожидается: {expected_behavior})"
+        f"Starting negative test: field '{field_name}' with value"
+        f" '{invalid_value}' (expected: {expected_behavior})"
     )
 
     add_contact_page = AddPage(authenticated_driver)
@@ -221,81 +221,81 @@ class TestAddContact:
       try:
         add_contact_page.submit_contact()
       except Exception as e:
-        logger.info(f"Действие сабмита вызвало исключение: {e}")
+        logger.info(f"Submit action raised an exception: {e}")
 
     if expected_behavior == "stay_on_page":
       with allure.step("Verify that form blocks submission and stays on /add"):
-        logger.info("Проверяем, что форма заблокирована и осталась на /add")
+        logger.info("Verify form is blocked and remained on /add")
         assert "/add" in authenticated_driver.current_url, (
-            f"Ошибка: при пустом поле '{field_name}' форма отправилась, хотя"
-            " должна была остаться на /add!"
+            f"Error: when field '{field_name}' was empty, form submitted even though"
+            " it should have remained on /add!"
         )
 
     elif expected_behavior == "alert":
       with allure.step(
           f"Verify warning alert appears with text containing '{expected_alert}'"
       ):
-        logger.info("Ожидаем появления браузерного алерта с ошибкой")
+        logger.info("Waiting for browser error alert")
         wait = WebDriverWait(authenticated_driver, 5)
         alert = wait.until(EC.alert_is_present())
         alert_text = alert.text
-        logger.info(f"Перехвачен текст алерта: '{alert_text}'")
+        logger.info(f"Captured alert text: '{alert_text}'")
         alert.accept()
 
         assert expected_alert in alert_text, (
-            f"Ожидался алерт с текстом '{expected_alert}', но получено:"
+            f"Expected alert with text '{expected_alert}', but got:"
             f" '{alert_text}'"
         )
-    logger.info("Негативный тест успешно пройден")
+    logger.info("Negative test passed")
 
   @allure.story("Duplicate Control")
   @allure.title("Prevent creating contact with duplicate email")
   @allure.severity(allure.severity_level.CRITICAL)
   def test_add_contact_duplicate_email(self, authenticated_driver):
-    logger.info("Запуск теста: проверка блокировки дубликата email")
+    logger.info("Starting test: verifying duplicate email is blocked")
     add_page = AddPage(authenticated_driver)
     contact = DataGenerator.generate_contact()
 
     with allure.step("Create the initial contact"):
-      logger.info(f"Создаем базовый контакт с email: {contact.email}")
+      logger.info(f"Creating base contact with email: {contact.email}")
       add_page.add_new_contact(contact)
       WebDriverWait(authenticated_driver, 5).until(EC.url_contains("/contacts"))
 
     with allure.step("Attempt to create another contact with the same email"):
-      logger.info("Пробуем создать второй контакт с тем же email")
+      logger.info("Attempting to create a second contact with the same email")
       add_page.open_contact_form()
       duplicate_contact = DataGenerator.generate_contact(email=contact.email)
       add_page.fill_contact_form(duplicate_contact)
       try:
         add_page.submit_contact()
       except Exception as e:
-        logger.info(f"Сабмит дубликата вызвал исключение: {e}")
+        logger.info(f"Duplicate submit raised an exception: {e}")
 
     with allure.step("Verify system rejects duplicate email"):
-      logger.info("Проверяем, что система заблокировала дубликат")
+      logger.info("Verify system blocked the duplicate")
       assert (
           "/add" in authenticated_driver.current_url
           or EC.alert_is_present()(authenticated_driver)
       )
-      logger.info("Тест на дубликат email пройден")
+      logger.info("Duplicate email test passed")
 
   @allure.story("Duplicate Control")
   @allure.title("Prevent creating contact with duplicate phone number")
   @allure.severity(allure.severity_level.CRITICAL)
   def test_add_contact_duplicate_phone(self, authenticated_driver):
-    logger.info("Запуск теста: проверка блокировки дубликата номера телефона")
+    logger.info("Starting test: verifying duplicate phone number is blocked")
     add_page = AddPage(authenticated_driver)
     first_contact = DataGenerator.generate_contact()
 
     with allure.step("Create the initial contact"):
-      logger.info(f"Создаем базовый контакт с телефоном: {first_contact.phone}")
+      logger.info(f"Creating base contact with phone: {first_contact.phone}")
       add_page.add_new_contact(first_contact)
       WebDriverWait(authenticated_driver, 5).until(EC.url_contains("/contacts"))
 
     with allure.step(
         "Attempt to create another contact with the same phone number"
     ):
-      logger.info("Пробуем создать второй контакт с тем же номером телефона")
+      logger.info("Attempting to create a second contact with the same phone number")
       add_page.open_contact_form()
       duplicate_contact = DataGenerator.generate_contact(
           phone=first_contact.phone
@@ -304,15 +304,15 @@ class TestAddContact:
       try:
         add_page.submit_contact()
       except Exception as e:
-        logger.info(f"Сабмит дубликата телефона вызвал исключение: {e}")
+        logger.info(f"Duplicate phone submit raised an exception: {e}")
 
     with allure.step("Verify system rejects duplicate phone number"):
-      logger.info("Проверяем отказ системы в создании дубликата телефона")
+      logger.info("Verify system rejected duplicate phone creation")
       assert (
           "/add" in authenticated_driver.current_url
           or EC.alert_is_present()(authenticated_driver)
       ), (
-          "Ошибка: приложение позволило создать второй контакт с уже"
-          " существующим номером телефона!"
+          "Error: application allowed creating a second contact with an already"
+          " existing phone number!"
       )
-      logger.info("Тест на дубликат телефона успешно пройден")
+      logger.info("Duplicate phone test passed")

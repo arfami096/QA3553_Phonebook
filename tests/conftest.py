@@ -16,7 +16,7 @@ def pytest_addoption(parser):
     parser.addoption(
         "--headless", action="store_true", default=False, help="Run browser in headless mode"
     )
-    # Опция выбора браузера (по умолчанию chrome)
+    # Browser selection option (default: chrome)
     parser.addoption(
         "--browser", action="store", default="chrome", help="Browser type: chrome, firefox, webkit/safari"
     )
@@ -67,9 +67,9 @@ def driver(request):
 
     elif browser_name in ["webkit", "safari"]:
         raise pytest.UsageError(
-            f"Браузер '{browser_name}' не поддерживается через стандартный Selenium WebDriver на этой оси.")
+            f"Browser '{browser_name}' is not supported via standard Selenium WebDriver on this OS.")
     else:
-        raise pytest.UsageError(f"Неизвестный браузер: {browser_name}")
+        raise pytest.UsageError(f"Unknown browser: {browser_name}")
 
     browser.set_page_load_timeout(10)
     yield browser
@@ -82,7 +82,7 @@ def driver(request):
 
 @pytest.fixture
 def authenticated_driver(driver):
-    """Фикстура, которая автоматически логинит пользователя перед тестом."""
+    """Fixture that automatically logs in a user before the test."""
     login_page = LoginPage(driver)
     login_page.open_login_form()
     login_page.fill_login_form(VALID_EMAIL, VALID_PASSWORD)
@@ -126,9 +126,9 @@ def pytest_runtest_makereport(item, call):
                     name=f"Failure_{item.name}_{timestamp}",
                     attachment_type=allure.attachment_type.PNG
                 )
-                print(f"\nСкриншот при падении сохранен и прикреплен к Allure: {screenshot_path}")
+                print(f"\nFailure screenshot saved and attached to Allure: {screenshot_path}")
             except Exception as e:
-                print(f"\nНе удалось сделать скриншот: {e}")
+                print(f"\nFailed to capture screenshot: {e}")
 
 
 @pytest.fixture
@@ -172,7 +172,7 @@ def contacts_page(driver):
 
 @pytest.fixture
 def valid_manager_headers():
-    """Получаем свежий валидный токен через API для менеджера."""
+    """Obtain a fresh valid API token for manager requests."""
     import requests
 
     base_url = "https://contactapp-telran-backend.herokuapp.com"
@@ -183,14 +183,14 @@ def valid_manager_headers():
 
     token = None
     try:
-        # Пробуем стандартный эндпоинт логина telran-приложения
+        # Try standard login endpoint
         response = requests.post(f"{base_url}/v1/user/login", json=login_data)
         if response.status_code == 200:
             token = response.json().get("token")
     except Exception:
         pass
 
-    # Если через /v1/user/login не удалось, пробуем альтернативный путь или регистрируем временного юзера
+    # If /v1/user/login failed, try alternative endpoint or register a temporary user
     if not token:
         try:
             response = requests.post(f"{base_url}/user/login", json=login_data)
@@ -199,17 +199,17 @@ def valid_manager_headers():
         except Exception:
             pass
 
-    # Если бэкенд требует уникальный токен, который нельзя получить простым логином,
-    # можно использовать динамическую регистрацию нового администратора прямо в фикстуре:
+    # If backend requires a token not obtainable by simple login,
+    # dynamically register a temporary user inside the fixture:
     if not token:
         api = ApiClient()
         unique_email = f"manager_{uuid.uuid4().hex[:6]}@example.com"
         reg_resp = api.register_user(unique_email, VALID_PASSWORD)
         if reg_resp.status_code in [200, 201]:
-            # Если после регистрации возвращается токен
+            # If token is returned after registration
             token = reg_resp.json().get("token")
 
-    # Если вдруг токен все равно не достался, берем актуальный формат или заменяем на валидный
+    # Fallback token if none was returned
     if not token:
         token = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwic3ViIjoibWFyZ29AZ21haWwuY29tIiwiaXNzIjoiUmVndWxhaXQiLCJleHAiOjE3ODkyNzA5OTAsImlhdCI6MTc4ODY3MDk5MH0.tUVkmpdZ3L0yWPPgTnHoatLOsqZl58lIr-WsRndXvKo"
 

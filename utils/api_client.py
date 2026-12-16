@@ -19,16 +19,16 @@ class ApiClient:
     })
 
   def register_user(self, email, password):
-      """Быстрая регистрация пользователя через API"""
+      """Quick user registration via API"""
       url = f"{self.base_url}/v1/user/registration/usernamepassword"
       payload = {"username": email, "password": password}
 
-      # Возвращаем использование self.session, чтобы сохранялись куки и контекст сессии
+      # Keep using self.session to preserve cookies and session context
       response = self.session.post(url, json=payload)
       return response
 
   def login_user(self, email, password):
-    """Логин пользователя через API для получения токена"""
+    """User login via API to obtain token"""
     url = f"{self.base_url}/v1/user/login/usernamepassword"
     payload = {"username": email, "password": password}
     response = self.session.post(url, json=payload)

@@ -4,14 +4,14 @@ services:
   ui-tests:
     build: .
     container_name: phonebook_ui_tests
-    # Передаем переменные окружения (можно подставить свои или использовать .env файл)
+    # Pass environment variables (override or use .env file)
     environment:
       - VALID_EMAIL=${VALID_EMAIL}
       - VALID_PASSWORD=${VALID_PASSWORD}
-    # Пробрасываем папки наружу, чтобы отчеты и скриншоты сохранялись на хост-машину
+    # Mount directories so reports and screenshots persist on host
     volumes:
       - ./allure-results:/app/allure-results
       - ./screenshots:/app/screenshots
       - ./logs:/app/logs
-    # Команда для запуска тестов (по умолчанию в headless-режиме)
+    # Default test command (runs in headless mode)
     command: pytest --headless -v --alluredir=allure-results

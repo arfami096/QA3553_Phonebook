@@ -8,5 +8,5 @@ def capture_failure(driver, test_name):
     driver.save_screenshot(file_path)
     return file_path
 
-#Захват скриншотов и снятие DOM при падении
-#Вспомогательная функция для сохранения скриншотов и исходного HTML-кода страницы в папку screenshots/ при падении теста.
+# Capture screenshots and page DOM on failure
+# Helper function to save failure screenshots to screenshots/ when a test fails.

@@ -39,7 +39,7 @@ class ContactsPage(BasePage):
         except TimeoutException:
             return False
 
-    # Точечные методы обновления конкретных полей
+    # Field-level update methods
     def update_name(self, name: str):
         element = self.find(self.NAME_INPUT)
         element.clear()
@@ -75,10 +75,10 @@ class ContactsPage(BasePage):
 
     def handle_error_or_alert(self) -> bool:
         """
-        Универсальная проверка ошибки:
-        1. Проверяет системный alert (если он есть — принимает и возвращает True).
-        2. Проверяет наличие текста/баннера ошибки на форме.
-        3. Либо подтверждает, что мы все еще находимся в режиме редактирования.
+        General error check:
+        1. Check for system alert (if present, accept and return True).
+        2. Check for error text or banner on the form.
+        3. Or confirm edit mode is still active.
         """
         try:
             alert = WebDriverWait(self.driver, 2).until(EC.alert_is_present())
@@ -102,12 +102,12 @@ class ContactsPage(BasePage):
         self.click(dynamic_locator)
 
     def get_card_text(self) -> str:
-        """Получает весь текстовый контент из карточки выбранного контакта с защитой от изменения хэшей классов."""
+        """Get full text content of the selected contact card resilient to class hash changes."""
         selectors = [
             (By.CSS_SELECTOR, "[class*='contact-item-detailed_card']"),
             (By.CSS_SELECTOR, ".contact-item-detailed_card"),
             (By.XPATH, "//div[contains(@class, 'card')]"),
-            (By.TAG_NAME, "body")  # Безопасный запасной вариант, если карточка не найдена локально
+            (By.TAG_NAME, "body")  # Safe fallback if card is not found locally
         ]
 
         for locator in selectors:
@@ -121,7 +121,7 @@ class ContactsPage(BasePage):
         return ""
 
     def wait_until_card_text_contains(self, expected_text: str, timeout: int = 5) -> bool:
-        """Ждет, пока в тексте карточки появится новое актуальное значение."""
+        """Wait until card text contains the updated value."""
         try:
             return WebDriverWait(self.driver, timeout).until(
                 lambda driver: expected_text in self.get_card_text()
@@ -130,7 +130,7 @@ class ContactsPage(BasePage):
             return False
 
     def wait_until_contact_disappears(self, phone: str, timeout: int = 5) -> bool:
-        """Ждет исчезновения контакта со страницы."""
+        """Wait until contact disappears from the page."""
         locator = (
             By.XPATH,
             f"//*[contains(text(), '{phone}')] | //*[contains(@value, '{phone}')]",
