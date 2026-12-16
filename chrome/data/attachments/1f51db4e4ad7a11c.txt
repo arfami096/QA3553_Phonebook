@@ -1,0 +1,1 @@
+Не удалось удалить контакт ddcddbd9-007e-47eb-b177-1c20909f83bf: 400 {"timestamp":"2026-12-16T17:09:22","status":400,"error":"Bad Request","message":"Contact with id: ddcddbd9-007e-47eb-b177-1c20909f83bf not found in your contacts!","path":"/v1/contacts/ddcddbd9-007e-47eb-b177-1c20909f83bf"}

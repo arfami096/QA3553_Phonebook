@@ -1,0 +1,1 @@
+Не удалось удалить контакт 4445d360-ab06-4e28-b913-3dc27c22cb88: 400 {"timestamp":"2026-12-16T17:09:48","status":400,"error":"Bad Request","message":"Contact with id: 4445d360-ab06-4e28-b913-3dc27c22cb88 not found in your contacts!","path":"/v1/contacts/4445d360-ab06-4e28-b913-3dc27c22cb88"}
