@@ -1,0 +1,4 @@
+[2026-12-16 14:02:56] [INFO] [app.tests.UI.test_add_contact]: Запуск параметризованного теста: проверка валидного значения 'Apt 4B' для поля 'address'
+[2026-12-16 14:02:56] [INFO] [app.tests.UI.test_add_contact]: Добавляем контакт с address = Apt 4B
+[2026-12-16 14:02:57] [INFO] [app.tests.UI.test_add_contact]: Проверяем успешное создание и редирект
+[2026-12-16 14:02:57] [INFO] [app.tests.UI.test_add_contact]: Валидация значения прошла успешно
