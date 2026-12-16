@@ -17,15 +17,6 @@ class LoginPage(BasePage):
 
     BASE_URL = "https://telranedu.web.app/"
 
-    # def open_login_form(self):
-    #     self.driver.get(self.BASE_URL)
-    #     try:
-    #         WebDriverWait(self.driver, 5).until(
-    #             EC.element_to_be_clickable(self.LOGIN_NAV_LINK)
-    #         ).click()
-    #     except TimeoutException:
-    #         pass
-
     def open_login_form(self):
         self.driver.get(self.BASE_URL)
         # Кликаем напрямую. Если элемента нет — тест упадет честно с TimeoutException

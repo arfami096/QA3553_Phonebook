@@ -27,14 +27,6 @@ class ApiClient:
       response = self.session.post(url, json=payload)
       return response
 
-  # def register_user(self, email, password):
-  #   """Быстрая регистрация пользователя через API"""
-  #   url = f"{self.base_url}/v1/user/registration/usernamepassword"
-  #   # Пробуем передать и username, и email на всякий случай, если бэкенд ждет конкретное имя поля
-  #   payload = {"username": email, "password": password}
-  #   response = self.session.post(url, json=payload)
-  #   return response
-
   def login_user(self, email, password):
     """Логин пользователя через API для получения токена"""
     url = f"{self.base_url}/v1/user/login/usernamepassword"

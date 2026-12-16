@@ -79,7 +79,7 @@ class AddPage(BasePage):
     def open_contact_list(self):
         self.click(self.CONTACT_NAV_LINK)
         WebDriverWait(self.driver, 5 ).until(EC.url_contains("/contacts"))
-        time.sleep(1)
+        
 
     def contact_cards_count(self, phone):
         return len(
