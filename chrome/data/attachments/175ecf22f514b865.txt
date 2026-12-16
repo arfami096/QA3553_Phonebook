@@ -1,0 +1,2 @@
+[2026-12-16 22:03:15] [INFO] [app.tests.UI.test_add_contact]: Starting negative test: field 'email' with value 'user@domain.com' (expected: alert)
+[2026-12-16 22:03:16] [INFO] [app.tests.UI.test_add_contact]: Waiting for browser error alert

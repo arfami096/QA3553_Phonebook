@@ -1,0 +1,1 @@
+Failed to delete contact 47ee4bb0-a4f9-4c12-aa61-dfbd87432625: 400 {"timestamp":"2026-12-16T22:01:58","status":400,"error":"Bad Request","message":"Contact with id: 47ee4bb0-a4f9-4c12-aa61-dfbd87432625 not found in your contacts!","path":"/v1/contacts/47ee4bb0-a4f9-4c12-aa61-dfbd87432625"}

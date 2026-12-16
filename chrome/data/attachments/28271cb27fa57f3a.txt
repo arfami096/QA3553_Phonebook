@@ -1,0 +1,7 @@
+[API RESPONSE STATUS]: 200, BODY: {"token":"eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwic3ViIjoidGVzdF91c2VyX2IwNjRkNEBleGFtcGxlLmNvbSIsImlzcyI6IlJlZ3VsYWl0IiwiZXhwIjoxNzk4MDU4NTQxLCJpYXQiOjE3OTc0NTg1NDF9.MKCyXq8SPTIWbpg5K-KO4k2_z8nBVDW6pYv1N22N96o"}
+
+[DEBUG API] Status Code: 200
+[DEBUG API] Response text: {"token":"eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiXSwic3ViIjoidGVzdF91c2VyX2IwNjRkNEBleGFtcGxlLmNvbSIsImlzcyI6IlJlZ3VsYWl0IiwiZXhwIjoxNzk4MDU4NTQxLCJpYXQiOjE3OTc0NTg1NDF9.MKCyXq8SPTIWbpg5K-KO4k2_z8nBVDW6pYv1N22N96o"}
+[DEBUG API] Email: test_user_b064d4@example.com | Password: Password123!
+
+[UI DEBUG] Email: test_user_b064d4@example.com | Password: Password123!

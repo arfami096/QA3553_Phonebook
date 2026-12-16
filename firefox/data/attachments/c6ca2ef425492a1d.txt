@@ -1,0 +1,5 @@
+[2026-12-16 22:04:30] [INFO] [app.tests.UI.test_add_contact]: Starting test: verifying duplicate phone number is blocked
+[2026-12-16 22:04:30] [INFO] [app.tests.UI.test_add_contact]: Creating base contact with phone: 0508400762
+[2026-12-16 22:04:31] [INFO] [app.tests.UI.test_add_contact]: Attempting to create a second contact with the same phone number
+[2026-12-16 22:04:31] [INFO] [app.tests.UI.test_add_contact]: Verify system rejected duplicate phone creation
+[2026-12-16 22:04:31] [INFO] [app.tests.UI.test_add_contact]: Duplicate phone test passed

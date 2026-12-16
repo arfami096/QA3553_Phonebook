@@ -1,0 +1,5 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:31 Starting test: successful contact creation with valid data
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:34 Generated test contact: Michael Robinson | 0532776790
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:40 Fill out the new contact form and submit
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:44 Verify user is redirected to the contacts list page (/contacts)
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:51 Test passed: redirect confirmed

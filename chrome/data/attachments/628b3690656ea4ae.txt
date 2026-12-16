@@ -1,0 +1,4 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:143 Starting parametrized test: validating valid value 'A' for field 'name'
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:152 Adding contact with name = A
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:156 Verify successful creation and redirect
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:164 Value validation passed

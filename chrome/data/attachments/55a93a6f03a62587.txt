@@ -1,0 +1,1 @@
+Failed to delete contact 9f922d58-f054-4dd3-aa68-ea7b464f42f3: 400 {"timestamp":"2026-12-16T22:02:19","status":400,"error":"Bad Request","message":"Contact with id: 9f922d58-f054-4dd3-aa68-ea7b464f42f3 not found in your contacts!","path":"/v1/contacts/9f922d58-f054-4dd3-aa68-ea7b464f42f3"}
