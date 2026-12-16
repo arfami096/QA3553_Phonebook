@@ -1,0 +1,4 @@
+[2026-12-16 21:26:37] [INFO] [app.tests.UI.test_add_contact]: Starting negative test: field 'phone' with value '12345-67890' (expected: alert)
+[2026-12-16 21:26:38] [INFO] [app.tests.UI.test_add_contact]: Waiting for browser error alert
+[2026-12-16 21:26:39] [INFO] [app.tests.UI.test_add_contact]: Captured alert text: ' Phone not valid: Phone number must contain only digits! And length min 10, max 15!'
+[2026-12-16 21:26:39] [INFO] [app.tests.UI.test_add_contact]: Negative test passed

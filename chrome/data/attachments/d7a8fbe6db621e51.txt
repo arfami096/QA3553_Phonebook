@@ -1,0 +1,4 @@
+[2026-12-16 21:24:15] [INFO] [app.tests.UI.test_add_contact]: Starting parametrized test: validating valid value 'Smith-Jr' for field 'last_name'
+[2026-12-16 21:24:15] [INFO] [app.tests.UI.test_add_contact]: Adding contact with last_name = Smith-Jr
+[2026-12-16 21:24:16] [INFO] [app.tests.UI.test_add_contact]: Verify successful creation and redirect
+[2026-12-16 21:24:16] [INFO] [app.tests.UI.test_add_contact]: Value validation passed

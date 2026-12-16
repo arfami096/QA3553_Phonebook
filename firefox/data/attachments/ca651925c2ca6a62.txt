@@ -1,0 +1,1 @@
+Failed to delete contact 66aa2276-f673-4603-a5a0-c5467c6b6248: 400 {"timestamp":"2026-12-16T21:24:08","status":400,"error":"Bad Request","message":"Contact with id: 66aa2276-f673-4603-a5a0-c5467c6b6248 not found in your contacts!","path":"/v1/contacts/66aa2276-f673-4603-a5a0-c5467c6b6248"}

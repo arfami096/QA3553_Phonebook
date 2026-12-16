@@ -1,0 +1,5 @@
+[2026-12-16 21:24:56] [INFO] [app.tests.UI.test_add_contact]: Starting test: verifying duplicate email is blocked
+[2026-12-16 21:24:56] [INFO] [app.tests.UI.test_add_contact]: Creating base contact with email: acarpenter@example.org
+[2026-12-16 21:24:58] [INFO] [app.tests.UI.test_add_contact]: Attempting to create a second contact with the same email
+[2026-12-16 21:24:58] [INFO] [app.tests.UI.test_add_contact]: Verify system blocked the duplicate
+[2026-12-16 21:24:58] [INFO] [app.tests.UI.test_add_contact]: Duplicate email test passed

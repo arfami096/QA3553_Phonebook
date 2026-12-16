@@ -1,0 +1,4 @@
+[2026-12-16 21:24:06] [INFO] [app.tests.UI.test_add_contact]: Starting negative test: submitting a completely empty form
+[2026-12-16 21:24:06] [INFO] [app.tests.UI.test_add_contact]: Open form and attempt to submit without filling fields
+[2026-12-16 21:24:06] [INFO] [app.tests.UI.test_add_contact]: Verify user remains on /add page
+[2026-12-16 21:24:06] [INFO] [app.tests.UI.test_add_contact]: Test passed: form submission blocked

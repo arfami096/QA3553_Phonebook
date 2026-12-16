@@ -1,0 +1,5 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:296 Starting test: verifying duplicate phone number is blocked
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:301 Creating base contact with phone: 0515094110
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:308 Attempting to create a second contact with the same phone number
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:320 Verify system rejected duplicate phone creation
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:325 Duplicate phone test passed

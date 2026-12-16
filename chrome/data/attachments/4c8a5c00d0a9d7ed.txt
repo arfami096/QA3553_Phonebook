@@ -1,0 +1,4 @@
+[2026-12-16 21:24:21] [INFO] [app.tests.UI.test_add_contact]: Starting parametrized test: validating valid value 'Apt 4B' for field 'address'
+[2026-12-16 21:24:21] [INFO] [app.tests.UI.test_add_contact]: Adding contact with address = Apt 4B
+[2026-12-16 21:24:22] [INFO] [app.tests.UI.test_add_contact]: Verify successful creation and redirect
+[2026-12-16 21:24:23] [INFO] [app.tests.UI.test_add_contact]: Value validation passed

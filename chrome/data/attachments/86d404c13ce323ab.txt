@@ -1,0 +1,1 @@
+Failed to delete contact 82ec426e-137b-440f-80a1-69596dd604d2: 400 {"timestamp":"2026-12-16T21:23:53","status":400,"error":"Bad Request","message":"Contact with id: 82ec426e-137b-440f-80a1-69596dd604d2 not found in your contacts!","path":"/v1/contacts/82ec426e-137b-440f-80a1-69596dd604d2"}

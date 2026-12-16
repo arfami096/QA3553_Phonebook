@@ -1,0 +1,4 @@
+[2026-12-16 21:26:02] [INFO] [app.tests.UI.test_add_contact]: Starting negative test: field 'email' with value '@domain.com' (expected: alert)
+[2026-12-16 21:26:03] [INFO] [app.tests.UI.test_add_contact]: Waiting for browser error alert
+[2026-12-16 21:26:04] [INFO] [app.tests.UI.test_add_contact]: Captured alert text: 'Email not valid: must be a well-formed email address'
+[2026-12-16 21:26:04] [INFO] [app.tests.UI.test_add_contact]: Negative test passed

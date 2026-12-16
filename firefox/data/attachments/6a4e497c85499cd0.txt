@@ -1,0 +1,3 @@
+[2026-12-16 21:25:43] [INFO] [app.tests.UI.test_add_contact]: Starting negative test: field 'email' with value '' (expected: stay_on_page)
+[2026-12-16 21:25:43] [INFO] [app.tests.UI.test_add_contact]: Verify form is blocked and remained on /add
+[2026-12-16 21:25:43] [INFO] [app.tests.UI.test_add_contact]: Negative test passed

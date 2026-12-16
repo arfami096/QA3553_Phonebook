@@ -1,0 +1,4 @@
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:103 Starting negative test: submitting a completely empty form
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:107 Open form and attempt to submit without filling fields
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:115 Verify user remains on /add page
+INFO     app.tests.UI.test_add_contact:test_add_contact.py:119 Test passed: form submission blocked
